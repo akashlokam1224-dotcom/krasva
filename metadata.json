@@ -1,0 +1,6 @@
+{
+  "name": "Krasva",
+  "description": "Multidisciplinary web, AI, and spatial design studio crafting digital flagships, intelligent agents, and interactive 3D spaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
