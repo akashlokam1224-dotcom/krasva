@@ -5,6 +5,7 @@ interface ConceptMockupProps {
   proof: ConceptProof;
   viewport?: "desktop" | "mobile";
   interactive?: boolean;
+  showVideo?: boolean;
 }
 
 type KonaLightState = "dawn" | "golden" | "nocturne";
@@ -53,6 +54,7 @@ export function ConceptMockup({
   proof,
   viewport = "desktop",
   interactive = false,
+  showVideo = true,
 }: ConceptMockupProps) {
   const [mediaError, setMediaError] = useState(false);
   const [konaLight, setKonaLight] = useState<KonaLightState>("nocturne");
@@ -61,7 +63,7 @@ export function ConceptMockup({
     Boolean(proof.mediaUrl) && /\.(mp4|webm|ogg)(\?.*)?$/i.test(proof.mediaUrl);
 
   // If a real local/hosted mediaUrl is provided in src/data/proofs.ts, display it cleanly
-  if (proof.mediaUrl && !mediaError) {
+  if (showVideo && proof.mediaUrl && !mediaError) {
     return (
       <div className="relative h-full w-full overflow-hidden bg-[#0A0C10]">
         {isVideo ? (

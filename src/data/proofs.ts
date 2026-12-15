@@ -40,8 +40,8 @@ export const CONCEPT_PROOFS: ConceptProof[] = [
       "A serene digital flagship for a cosmetic dentistry and facial aesthetics sanctuary, pairing editorial treatment monographs with a 24/7 AI patient concierge and ₹500 Razorpay priority slot reservation.",
     headlineSpec: "Luxury Clinic Website, 24/7 AI Concierge & ₹500 Razorpay Priority Deposit",
     year: "2026",
-    mediaUrl: "",
-    posterUrl: "",
+    mediaUrl: "/media/veda-reel.mp4",
+    posterUrl: "/media/veda-poster.jpg",
     accentHex: "#D8C39E",
     surfaceTint: "from-[#1A1612] via-[#0E1014] to-[#08090C]",
     deliverables: [
@@ -87,8 +87,8 @@ export const CONCEPT_PROOFS: ConceptProof[] = [
     headlineSpec:
       "Swiss-Editorial Cohort Platform, AI Program Advisor, Cryptographic INR Checkout & Mentor Console",
     year: "2026",
-    mediaUrl: "",
-    posterUrl: "",
+    mediaUrl: "/media/sutra-reel.mp4",
+    posterUrl: "/media/sutra-poster.jpg",
     accentHex: "#C9B38A",
     surfaceTint: "from-[#12141C] via-[#0E1014] to-[#07080A]",
     deliverables: [
@@ -134,8 +134,8 @@ export const CONCEPT_PROOFS: ConceptProof[] = [
     headlineSpec:
       "Nocturnal 3D Gallery, 3-State Daylight Lighting Stage & AI Spatial Brief Estimator",
     year: "2026",
-    mediaUrl: "",
-    posterUrl: "",
+    mediaUrl: "/media/kona-reel.mp4",
+    posterUrl: "/media/kona-poster.jpg",
     accentHex: "#E0C38E",
     surfaceTint: "from-[#14151D] via-[#0E1014] to-[#07080A]",
     deliverables: [

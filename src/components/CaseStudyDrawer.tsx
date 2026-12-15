@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, MessageSquare, Monitor, Smartphone, X } from "lucide-react";
+import { ArrowUpRight, Film, MessageSquare, Monitor, Smartphone, X } from "lucide-react";
 import type { ConceptProof } from "../data/proofs";
 import { ConceptMockup } from "./ConceptMockup";
 
@@ -16,11 +16,11 @@ export function CaseStudyDrawer({
   onPrefillInquiry,
   onAskConcierge,
 }: CaseStudyDrawerProps) {
-  const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
+  const [viewport, setViewport] = useState<"reel" | "desktop" | "mobile">("reel");
 
   useEffect(() => {
     if (!proof) return;
-    setViewport("desktop");
+    setViewport(proof.mediaUrl ? "reel" : "desktop");
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -86,12 +86,27 @@ export function CaseStudyDrawer({
               <p className="mt-2 text-[14px] text-[#C8C5BE]">{proof.headlineSpec}</p>
             </div>
 
-            {/* Interactive Desktop / Mobile Viewport Toggle */}
+            {/* Interactive Reel / Desktop / Mobile Viewport Toggle */}
             <div
               role="group"
               aria-label="Preview viewport mode"
               className="inline-flex items-center gap-1 self-start rounded-full bg-[#12151C] border border-white/[0.09] p-1 shrink-0"
             >
+              {proof.mediaUrl && (
+                <button
+                  type="button"
+                  aria-pressed={viewport === "reel"}
+                  onClick={() => setViewport("reel")}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                    viewport === "reel"
+                      ? "bg-[#D8C39E] text-[#07080A]"
+                      : "text-[#9A9893] hover:text-[#F4F2ED]"
+                  }`}
+                >
+                  <Film className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Reel</span>
+                </button>
+              )}
               <button
                 type="button"
                 aria-pressed={viewport === "desktop"}
@@ -121,28 +136,38 @@ export function CaseStudyDrawer({
             </div>
           </div>
 
-          {/* Interactive 16:9 Desktop / 9:16 Mobile Media Preview Stage */}
+          {/* Interactive 16:9 Reel / Desktop / 9:16 Mobile Media Preview Stage */}
           <div className="rounded-2xl bg-[#07080A] border border-white/[0.08] p-4 sm:p-5">
-            {viewport === "desktop" ? (
+            {viewport === "reel" ? (
               <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/[0.08]">
-                <ConceptMockup proof={proof} viewport="desktop" interactive />
+                <ConceptMockup proof={proof} viewport="desktop" interactive showVideo />
+              </div>
+            ) : viewport === "desktop" ? (
+              <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/[0.08]">
+                <ConceptMockup proof={proof} viewport="desktop" interactive showVideo={false} />
               </div>
             ) : (
               <div className="flex justify-center py-2">
                 <div className="w-[310px] aspect-[9/16] max-h-[540px] overflow-hidden rounded-[28px] border-[3px] border-white/[0.14] bg-[#07080A] shadow-2xl">
-                  <ConceptMockup proof={proof} viewport="mobile" interactive />
+                  <ConceptMockup proof={proof} viewport="mobile" interactive showVideo={false} />
                 </div>
               </div>
             )}
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[#9A9893]">
               <span>
-                {viewport === "desktop"
-                  ? proof.interactionNotes.desktop
-                  : proof.interactionNotes.mobile}
+                {viewport === "reel"
+                  ? "Recorded launch reel from the working Studio Concept Build."
+                  : viewport === "desktop"
+                    ? proof.interactionNotes.desktop
+                    : proof.interactionNotes.mobile}
               </span>
               <span className="font-mono text-[11.5px] text-[#D8C39E]/90">
-                {viewport === "desktop" ? "16:9 Stage" : "Mobile Frame"}
+                {viewport === "reel"
+                  ? "Launch Reel · 16:9"
+                  : viewport === "desktop"
+                    ? "Interactive · 16:9"
+                    : "Mobile Frame"}
               </span>
             </div>
           </div>

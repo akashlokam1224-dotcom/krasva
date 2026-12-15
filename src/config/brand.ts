@@ -6,13 +6,13 @@
 export const BRAND_NAME = "Krasva";
 export const BRAND_FULL_TITLE = `${BRAND_NAME} — Web, AI & Spatial Design Studio`;
 export const BRAND_TAGLINE =
-  "Multidisciplinary atelier engineering digital flagships, intelligent agents, and interactive 3D spaces.";
+  "Websites, 24/7 AI agents, and interactive 3D spaces built to convert.";
 
 export const STUDIO_CONTACT = {
   email: "atelier@krasva.studio",
   whatsappDisplay: "+91 90000 00000",
   whatsappHref: "#inquiry",
-  cities: ["Hyderabad", "Bengaluru", "Mumbai"],
+  cities: ["India", "Global"],
   hours: "Mon – Sat · 10:00 – 19:30 IST",
-  responseSla: "Same-day architectural review",
+  responseSla: "Same-day partner reply",
 } as const;

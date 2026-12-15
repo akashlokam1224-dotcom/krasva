@@ -2,9 +2,16 @@ import { BRAND_NAME, BRAND_TAGLINE, STUDIO_CONTACT } from "../config/brand";
 
 interface FooterProps {
   onOpenConcierge: () => void;
+  onNavigate?: (selector: string) => void;
 }
 
-export function Footer({ onOpenConcierge }: FooterProps) {
+export function Footer({ onOpenConcierge, onNavigate }: FooterProps) {
+  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, selector: string) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(selector);
+    }
+  };
   return (
     <footer className="bg-[#07080A] border-t border-white/[0.08] py-14">
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
@@ -38,16 +45,32 @@ export function Footer({ onOpenConcierge }: FooterProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-[13px] text-[#C8C5BE]">
-            <a href="#work" className="hover:text-[#D8C39E] transition-colors">
+            <a
+              href="#work"
+              onClick={(e) => handleLink(e, "#work")}
+              className="hover:text-[#D8C39E] transition-colors"
+            >
               Work
             </a>
-            <a href="#capabilities" className="hover:text-[#D8C39E] transition-colors">
+            <a
+              href="#capabilities"
+              onClick={(e) => handleLink(e, "#capabilities")}
+              className="hover:text-[#D8C39E] transition-colors"
+            >
               Capabilities
             </a>
-            <a href="#estimator" className="hover:text-[#D8C39E] transition-colors">
+            <a
+              href="#estimator"
+              onClick={(e) => handleLink(e, "#estimator")}
+              className="hover:text-[#D8C39E] transition-colors"
+            >
               Estimator
             </a>
-            <a href="#process" className="hover:text-[#D8C39E] transition-colors">
+            <a
+              href="#process"
+              onClick={(e) => handleLink(e, "#process")}
+              className="hover:text-[#D8C39E] transition-colors"
+            >
               Process
             </a>
             <button

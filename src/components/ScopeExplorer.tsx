@@ -100,6 +100,28 @@ export function ScopeExplorer({
   const selectedPace =
     TIMELINE_OPTIONS.find((t) => t.id === timeline) ?? TIMELINE_OPTIONS[1];
 
+  const recommendedTier = useMemo(() => {
+    const hasSpatial = selectedDeliverables.includes("spatial-3d");
+    const hasAI = selectedDeliverables.includes("ai-agent");
+    const hasPayment = selectedDeliverables.includes("payment-checkout");
+    if (hasSpatial || selectedDeliverables.length >= 4 || timeline === "atelier") {
+      return {
+        name: "Custom Atelier & Spatial Suite",
+        note: "Custom multi-discipline build · 50% kickoff / 50% launch",
+      };
+    }
+    if (hasAI || hasPayment || selectedDeliverables.length >= 2) {
+      return {
+        name: "Growth Web + AI System",
+        note: "Conversion flagship + AI automation · Fixed quote after brief",
+      };
+    }
+    return {
+      name: "Founding Flagship Sprint",
+      note: "Focused single-surface launch · Fixed quote after brief",
+    };
+  }, [selectedDeliverables, timeline]);
+
   const roadmapPhases = useMemo(() => {
     const chosen = activeItems.length > 0 ? activeItems : [DELIVERABLE_OPTIONS[0]];
     const totalEffort = chosen.reduce((acc, item) => acc + item.effortWeeks, 0);
@@ -165,7 +187,7 @@ export function ScopeExplorer({
       activeItems.length > 0
         ? activeItems.map((i) => i.label).join(", ")
         : "Custom Motion Site";
-    return `Deliverables: ${names} | Preferred Cadence: ${selectedPace.label} (${selectedPace.window})`;
+    return `Tier: ${recommendedTier.name} | Deliverables: ${names} | Preferred Cadence: ${selectedPace.label} (${selectedPace.window})`;
   };
 
   return (
@@ -187,7 +209,7 @@ export function ScopeExplorer({
             id="scope-explorer-heading"
             className="mt-3 font-serif font-light text-[clamp(2.2rem,4.4vw,3.55rem)] leading-[1.06] text-[#F4F2ED]"
           >
-            Compose your deliverables and preview a tailored build roadmap.
+            Build your project roadmap.
           </h2>
         </div>
 
@@ -297,6 +319,20 @@ export function ScopeExplorer({
                   {selectedPace.window}
                 </span>
               </div>
+            </div>
+
+            {/* Recommended Engagement Tier */}
+            <div className="rounded-xl bg-[#07080A] border border-[#D8C39E]/25 px-4 py-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#9A9893]">
+                  Recommended Tier
+                </span>
+                <span className="font-mono text-[10.5px] text-[#D8C39E]">Partner Quote</span>
+              </div>
+              <p className="mt-1 text-[14.5px] font-medium text-[#F4F2ED]">
+                {recommendedTier.name}
+              </p>
+              <p className="mt-0.5 text-[12px] text-[#9A9893]">{recommendedTier.note}</p>
             </div>
 
             {/* Active Deliverable Lineup (Unboxed text separated by typographic dots) */}

@@ -1,148 +1,278 @@
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MoveHorizontal } from "lucide-react";
 import { CAPABILITIES, type CapabilityId, type CapabilityItem } from "../data/capabilities";
 
 interface CapabilitiesSectionProps {
   onSelectForEstimator: (capabilityId: CapabilityId) => void;
 }
 
-function CapabilitySchematic({ capability }: { capability: CapabilityItem }) {
+const AI_SCENARIOS = [
+  {
+    id: "clinic",
+    label: "Clinic Booking",
+    question: "“Do porcelain veneers need multiple visits? What is the consultation fee?”",
+    answer: "2 visits · ₹500 priority slot deposit via Razorpay UPI",
+    action: "Slot locked + WhatsApp confirmation sent",
+  },
+  {
+    id: "cohort",
+    label: "Cohort Advisor",
+    question: "“I build React apps—should I join the Weekend Workshop or 4-Week Cohort?”",
+    answer: "Matched: 4-Week Production AI Cohort (₹24,999)",
+    action: "Issued onboarding pass + .ics invite",
+  },
+  {
+    id: "spatial",
+    label: "3D Brief",
+    question: "“Looking for a nocturnal penthouse walkthrough in Mumbai, 3,200 sq ft.”",
+    answer: "Estimated band generated · Daylight + Cove lighting scope",
+    action: "Dossier routed to partner calendar",
+  },
+] as const;
+
+type LightingState = "dusk" | "night";
+
+function CapabilityStage({ capability }: { capability: CapabilityItem }) {
+  const [webPlate, setWebPlate] = useState<"veda" | "sutra">("veda");
+  const [aiScenarioIdx, setAiScenarioIdx] = useState(0);
+  const [lightingMode, setLightingMode] = useState<LightingState>("night");
+  const [splitPct, setSplitPct] = useState(52);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  const handleTiltMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -y * 4, ry: x * 5 });
+  };
+
   if (capability.visualPattern === "editorial-grid") {
+    const activeSrc =
+      webPlate === "veda" ? "/media/showcase/veda-atelier.jpg" : "/media/showcase/sutra-desk.jpg";
     return (
-      <div className="relative h-52 sm:h-56 w-full overflow-hidden rounded-xl bg-[#07080A] border border-white/[0.08] p-5 flex flex-col justify-between">
+      <div className="relative h-60 sm:h-64 w-full overflow-hidden rounded-xl bg-[#07080A] border border-white/[0.1]">
+        <img
+          src={activeSrc}
+          alt={webPlate === "veda" ? "Veda Luxury Flagship UI" : "Sutra Cohort Console"}
+          className="h-full w-full object-cover transition-all duration-500"
+        />
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(216,195,158,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(216,195,158,0.08) 1px, transparent 1px)",
-            backgroundSize: "36px 36px",
-          }}
+          className="absolute inset-0 bg-gradient-to-t from-[#07080A] via-[#07080A]/25 to-[#07080A]/55"
         />
-        <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-[#9A9893]">
-          <span>Flagship Layout Matrix</span>
-          <span className="text-[#D8C39E]">60fps Compositor</span>
+        <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+          <span className="font-mono text-[11px] text-[#D8C39E] bg-[#07080A]/80 backdrop-blur-md border border-white/[0.1] rounded-full px-3 py-1">
+            {webPlate === "veda" ? "Luxury Flagship" : "Editorial Console"}
+          </span>
+          <div className="inline-flex rounded-full bg-[#07080A]/85 backdrop-blur-md border border-white/[0.12] p-0.5">
+            <button
+              type="button"
+              onClick={() => setWebPlate("veda")}
+              className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                webPlate === "veda" ? "bg-[#D8C39E] text-[#07080A]" : "text-[#C8C5BE]"
+              }`}
+            >
+              Flagship
+            </button>
+            <button
+              type="button"
+              onClick={() => setWebPlate("sutra")}
+              className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                webPlate === "sutra" ? "bg-[#D8C39E] text-[#07080A]" : "text-[#C8C5BE]"
+              }`}
+            >
+              Console
+            </button>
+          </div>
         </div>
-        <div className="relative z-10 grid grid-cols-12 gap-3 items-end">
-          <div className="col-span-7 space-y-2">
-            <div className="h-2.5 w-20 bg-[#D8C39E]/60 rounded-sm" />
-            <div className="h-6 w-full bg-white/[0.1] rounded-sm" />
-            <div className="h-2 w-4/5 bg-white/[0.06] rounded-sm" />
-          </div>
-          <div className="col-span-5 rounded-lg bg-[#12151C] border border-white/[0.09] p-3 space-y-1.5">
-            <div className="flex justify-between text-[10px] font-mono text-[#D8C39E]">
-              <span>Checkout</span>
-              <span>Verified</span>
-            </div>
-            <div className="h-1.5 w-full bg-white/[0.08] rounded-full overflow-hidden">
-              <div className="h-full w-4/5 bg-[#D8C39E]" />
-            </div>
-          </div>
+        <div className="absolute inset-x-4 bottom-4 flex items-center justify-between text-[12px] text-[#F4F2ED]">
+          <span>
+            {webPlate === "veda"
+              ? "Lenis scroll + verified Razorpay ₹500 booking deposit"
+              : "Swiss grid curriculum + signed INR seat checkout"}
+          </span>
+          <span className="hidden sm:inline font-mono text-[11px] text-[#D8C39E]">60fps</span>
         </div>
       </div>
     );
   }
 
   if (capability.visualPattern === "agent-orchestration") {
+    const scenario = AI_SCENARIOS[aiScenarioIdx];
     return (
-      <div className="relative h-52 sm:h-56 w-full overflow-hidden rounded-xl bg-[#07080A] border border-white/[0.08] p-5 flex flex-col justify-between">
+      <div className="relative min-h-[15.5rem] w-full overflow-hidden rounded-xl bg-[#07080A] border border-white/[0.1] p-4 sm:p-5 flex flex-col justify-between gap-4">
         <div
           aria-hidden="true"
-          className="absolute inset-0"
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 65% 70% at 78% 28%, rgba(216,195,158,0.16), transparent 65%)",
+              "radial-gradient(ellipse 65% 70% at 82% 22%, rgba(216,195,158,0.14), transparent 65%)",
           }}
         />
-        <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-[#9A9893]">
-          <span>Concierge Pipeline</span>
-          <span className="text-[#D8C39E]">24/7 Qualification</span>
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+          <span className="font-mono text-[11px] text-[#D8C39E]">Live Triage Simulator</span>
+          <div className="flex flex-wrap gap-1.5">
+            {AI_SCENARIOS.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setAiScenarioIdx(idx)}
+                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                  idx === aiScenarioIdx
+                    ? "bg-[#D8C39E] text-[#07080A]"
+                    : "bg-[#12151C] text-[#9A9893] border border-white/[0.08] hover:text-[#F4F2ED]"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="relative z-10 grid grid-cols-3 gap-3 items-center">
-          {[
-            { step: "01", label: "Visitor Intent", detail: "Domain Triage" },
-            { step: "02", label: "Guardrail Match", detail: "Studio Knowledge" },
-            { step: "03", label: "Action Handoff", detail: "Deposit / CRM" },
-          ].map((node) => (
-            <div
-              key={node.step}
-              className="rounded-lg bg-[#10131A]/90 border border-white/[0.09] p-3"
-            >
-              <span className="font-mono text-[10px] text-[#D8C39E] tabular-nums">
-                {node.step}
-              </span>
-              <p className="mt-1 text-[12px] font-medium text-[#F4F2ED]">{node.label}</p>
-              <p className="mt-0.5 text-[10.5px] text-[#9A9893]">{node.detail}</p>
+
+        <div className="relative z-10 space-y-2.5">
+          <div className="rounded-lg bg-[#0E1014] border border-white/[0.08] px-3.5 py-2.5 text-[12.5px] text-[#E4E1DA]">
+            {scenario.question}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="rounded-lg bg-[#11141B] border border-[#D8C39E]/25 px-3.5 py-2.5">
+              <span className="block font-mono text-[10px] text-[#D8C39E]">01 · Grounded Reply</span>
+              <span className="mt-1 block text-[12px] text-[#F4F2ED]">{scenario.answer}</span>
             </div>
-          ))}
+            <div className="rounded-lg bg-[#11141B] border border-white/[0.09] px-3.5 py-2.5">
+              <span className="block font-mono text-[10px] text-[#9A9893]">02 · Automated Action</span>
+              <span className="mt-1 block text-[12px] text-[#D4D1CA]">{scenario.action}</span>
+            </div>
+          </div>
         </div>
       </div>
     );
   }
 
   if (capability.visualPattern === "spatial-lighting") {
+    const rightSrc =
+      lightingMode === "night" ? "/media/showcase/kona-night.jpg" : "/media/showcase/kona-dusk.jpg";
     return (
-      <div className="relative h-52 sm:h-56 w-full overflow-hidden rounded-xl bg-[#07080A] border border-white/[0.08] p-5 flex flex-col justify-between">
+      <div
+        onMouseMove={handleTiltMove}
+        onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+        className="relative h-64 sm:h-72 w-full overflow-hidden rounded-xl bg-[#07080A] border border-white/[0.1] select-none transition-transform duration-200 ease-out"
+        style={{
+          transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+        }}
+      >
+        {/* Base Layer: Dusk / Nocturne 2700K */}
+        <img
+          src={rightSrc}
+          alt={lightingMode === "night" ? "2700K Nocturne Lighting" : "3200K Golden Dusk Lighting"}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+
+        {/* Clipped Layer: Morning Daylight 5200K */}
+        <img
+          src="/media/showcase/kona-morning.jpg"
+          alt="5200K Morning Daylight"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
+        />
+
+        {/* Split Divider Line */}
         <div
           aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "repeating-linear-gradient(90deg, rgba(7,8,10,0.8) 0px, rgba(216,195,158,0.12) 10px, rgba(59,70,150,0.16) 18px, rgba(7,8,10,0.92) 26px)",
-          }}
-        />
-        <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-[#C8C5BE]">
-          <span>GLSL Refraction &amp; Daylight Stage</span>
-          <span className="text-[#D8C39E]">3-State Rig</span>
+          className="pointer-events-none absolute inset-y-0 w-[1.5px] bg-[#D8C39E] shadow-[0_0_16px_rgba(216,195,158,0.8)]"
+          style={{ left: `${splitPct}%` }}
+        >
+          <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-[#07080A]/90 border border-[#D8C39E] text-[#D8C39E]">
+            <MoveHorizontal className="h-3.5 w-3.5" />
+          </div>
         </div>
-        <div className="relative z-10 grid grid-cols-3 gap-2.5">
-          {[
-            { state: "Dawn", temp: "5200K", swatch: "from-[#9AB2D8]/50 to-[#141822]" },
-            { state: "Golden", temp: "3200K", swatch: "from-[#E69F45]/60 to-[#1B140C]" },
-            { state: "Nocturne", temp: "2700K", swatch: "from-[#3B4696]/65 to-[#0B0C14]" },
-          ].map((item) => (
-            <div
-              key={item.state}
-              className="rounded-lg bg-[#0D0F14]/90 border border-white/[0.1] p-2.5"
+
+        {/* Accessible Range Input Overlay for Dragging Split */}
+        <input
+          type="range"
+          min={10}
+          max={90}
+          value={splitPct}
+          onChange={(e) => setSplitPct(Number(e.target.value))}
+          aria-label="Compare morning daylight and evening architectural lighting"
+          className="absolute inset-0 z-10 h-full w-full cursor-ew-resize opacity-0"
+        />
+
+        {/* Top Controls */}
+        <div className="relative z-20 pointer-events-none flex items-center justify-between gap-2 p-3.5">
+          <span className="font-mono text-[11px] text-[#F4F2ED] bg-[#07080A]/75 backdrop-blur-md border border-white/[0.12] rounded-full px-2.5 py-1">
+            Morning 5200K
+          </span>
+          <div className="pointer-events-auto inline-flex rounded-full bg-[#07080A]/85 backdrop-blur-md border border-white/[0.12] p-0.5">
+            <button
+              type="button"
+              onClick={() => setLightingMode("dusk")}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                lightingMode === "dusk" ? "bg-[#D8C39E] text-[#07080A]" : "text-[#C8C5BE]"
+              }`}
             >
-              <div className={`h-10 w-full rounded bg-gradient-to-br ${item.swatch}`} />
-              <div className="mt-2 flex items-center justify-between text-[10.5px]">
-                <span className="text-[#F4F2ED]">{item.state}</span>
-                <span className="font-mono text-[#9A9893] tabular-nums">{item.temp}</span>
-              </div>
-            </div>
-          ))}
+              Dusk 3200K
+            </button>
+            <button
+              type="button"
+              onClick={() => setLightingMode("night")}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                lightingMode === "night" ? "bg-[#D8C39E] text-[#07080A]" : "text-[#C8C5BE]"
+              }`}
+            >
+              Nocturne 2700K
+            </button>
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-3.5 bottom-3 z-20 flex items-center justify-between text-[11px] text-[#F4F2ED]/90">
+          <span className="rounded-full bg-[#07080A]/75 px-2.5 py-0.5 backdrop-blur-sm">
+            Drag anywhere to compare lighting
+          </span>
+          <span className="font-mono text-[#D8C39E] bg-[#07080A]/75 px-2.5 py-0.5 rounded-full">
+            {lightingMode === "night" ? "2700K Cove" : "3200K Dusk"}
+          </span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="relative h-52 sm:h-56 w-full overflow-hidden rounded-xl bg-[#07080A] border border-white/[0.08] p-5 flex flex-col justify-between">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 65% 65% at 22% 78%, rgba(230,159,69,0.22), transparent 62%), radial-gradient(ellipse 55% 65% at 80% 24%, rgba(59,70,150,0.22), transparent 62%)",
-        }}
-      />
-      <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-[#9A9893]">
-        <span>Campaign Frame Ratios</span>
-        <span className="text-[#D8C39E]">Editorial Grade</span>
+    <div className="relative h-60 sm:h-64 w-full overflow-hidden rounded-xl bg-[#07080A] border border-white/[0.1] p-4 flex flex-col justify-between">
+      <div className="flex items-center justify-between text-[11px] font-mono text-[#9A9893]">
+        <span>Campaign Art Direction</span>
+        <span className="text-[#D8C39E]">16:9 · 4:5 · 9:16</span>
       </div>
-      <div className="relative z-10 flex items-end gap-3">
-        <div className="flex-1 h-24 rounded-lg bg-[#101319]/90 border border-white/[0.1] p-3 flex flex-col justify-between">
-          <span className="font-mono text-[10px] text-[#D8C39E]">16:9</span>
-          <span className="text-[11px] text-[#D4D1CA]">Hero Launch Film</span>
+      <div className="grid grid-cols-12 gap-3 h-44 items-end">
+        <div className="col-span-6 h-full relative overflow-hidden rounded-lg border border-white/[0.1] group">
+          <img
+            src="/media/showcase/kona-monolith.jpg"
+            alt="16:9 Architectural Hero Cut"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <span className="absolute bottom-2 left-2 font-mono text-[10px] text-[#F4F2ED] bg-[#07080A]/80 px-2 py-0.5 rounded">
+            16:9 Film
+          </span>
         </div>
-        <div className="w-24 h-24 rounded-lg bg-[#101319]/90 border border-white/[0.1] p-3 flex flex-col justify-between">
-          <span className="font-mono text-[10px] text-[#D8C39E]">4:5</span>
-          <span className="text-[11px] text-[#D4D1CA]">Still Cut</span>
+        <div className="col-span-4 h-full relative overflow-hidden rounded-lg border border-white/[0.1] group">
+          <img
+            src="/media/showcase/veda-atelier.jpg"
+            alt="4:5 Editorial Ad Frame"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <span className="absolute bottom-2 left-2 font-mono text-[10px] text-[#F4F2ED] bg-[#07080A]/80 px-2 py-0.5 rounded">
+            4:5 Still
+          </span>
         </div>
-        <div className="w-16 h-24 rounded-lg bg-[#101319]/90 border border-white/[0.1] p-2.5 flex flex-col justify-between">
-          <span className="font-mono text-[10px] text-[#D8C39E]">9:16</span>
-          <span className="text-[10.5px] text-[#D4D1CA]">Reel</span>
+        <div className="col-span-2 h-full relative overflow-hidden rounded-lg border border-white/[0.1] group">
+          <img
+            src="/media/showcase/sutra-desk.jpg"
+            alt="9:16 Vertical Cut"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <span className="absolute bottom-2 left-1.5 font-mono text-[10px] text-[#F4F2ED] bg-[#07080A]/80 px-1.5 py-0.5 rounded">
+            9:16
+          </span>
         </div>
       </div>
     </div>
@@ -150,7 +280,7 @@ function CapabilitySchematic({ capability }: { capability: CapabilityItem }) {
 }
 
 export function CapabilitiesSection({ onSelectForEstimator }: CapabilitiesSectionProps) {
-  const [activeId, setActiveId] = useState<CapabilityId>("web-apps");
+  const [activeId, setActiveId] = useState<CapabilityId>("spatial-3d");
   const active = CAPABILITIES.find((c) => c.id === activeId) ?? CAPABILITIES[0];
 
   return (
@@ -166,17 +296,17 @@ export function CapabilitiesSection({ onSelectForEstimator }: CapabilitiesSectio
             <span className="font-mono text-[#D8C39E]">02.</span>
             <span>Studio Capabilities</span>
             <span aria-hidden="true">·</span>
-            <span>Four Integrated Disciplines</span>
+            <span>Four Disciplines</span>
           </div>
           <h2
             id="capabilities-heading"
             className="mt-3 font-serif font-light text-[clamp(2.2rem,4.4vw,3.55rem)] leading-[1.06] text-[#F4F2ED]"
           >
-            One multidisciplinary team from first refraction to production handoff.
+            Four disciplines, shipped as one system.
           </h2>
         </div>
 
-        {/* Interactive 4-Tab Selector + Morphing Live Preview Panel */}
+        {/* Interactive 4-Tab Selector + Live Interactive Preview Panel */}
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left 4 Clickable Capability Tabs */}
           <div
@@ -211,13 +341,15 @@ export function CapabilitiesSection({ onSelectForEstimator }: CapabilitiesSectio
                     </span>
                     <span
                       className={`text-[12px] transition-opacity duration-200 ${
-                        selected ? "text-[#D8C39E] opacity-100" : "text-[#9A9893] opacity-0 group-hover:opacity-70"
+                        selected
+                          ? "text-[#D8C39E] opacity-100"
+                          : "text-[#9A9893] opacity-0 group-hover:opacity-70"
                       }`}
                     >
-                      Selected
+                      Active
                     </span>
                   </div>
-                  <h3 className="mt-2 font-serif text-[1.6rem] font-normal leading-[1.15] text-[#F4F2ED]">
+                  <h3 className="mt-2 font-serif text-[1.55rem] font-normal leading-[1.15] text-[#F4F2ED]">
                     {cap.shortTitle}
                   </h3>
                   <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#9A9893]">
@@ -228,7 +360,7 @@ export function CapabilitiesSection({ onSelectForEstimator }: CapabilitiesSectio
             })}
           </div>
 
-          {/* Right Live Morphing Architectural Preview Panel */}
+          {/* Right Live Interactive Preview Panel */}
           <div
             role="tabpanel"
             id={`capability-panel-${active.id}`}
@@ -236,10 +368,8 @@ export function CapabilitiesSection({ onSelectForEstimator }: CapabilitiesSectio
             className="lg:col-span-7 flex flex-col justify-between rounded-2xl bg-[#0E1014] border border-white/[0.08] p-6 sm:p-8"
           >
             <div key={active.id} className="space-y-6">
-              {/* Visual Schematic */}
-              <CapabilitySchematic capability={active} />
+              <CapabilityStage capability={active} />
 
-              {/* Copy & Architecture Highlights */}
               <div>
                 <div className="flex items-center gap-2 text-[12px] text-[#9A9893]">
                   <span className="font-mono text-[#D8C39E]">{active.index}</span>

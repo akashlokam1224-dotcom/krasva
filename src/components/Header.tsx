@@ -4,6 +4,7 @@ import { BRAND_NAME } from "../config/brand";
 
 interface HeaderProps {
   onOpenConcierge: () => void;
+  onNavigate?: (selector: string) => void;
 }
 
 const NAV_LINKS = [
@@ -13,7 +14,7 @@ const NAV_LINKS = [
   { label: "Process", href: "#process" },
 ] as const;
 
-export function Header({ onOpenConcierge }: HeaderProps) {
+export function Header({ onOpenConcierge, onNavigate }: HeaderProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -48,6 +49,10 @@ export function Header({ onOpenConcierge }: HeaderProps) {
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
+    if (onNavigate) {
+      onNavigate(href);
+      return;
+    }
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -81,7 +86,7 @@ export function Header({ onOpenConcierge }: HeaderProps) {
             href="#top"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              handleNavClick("#top");
             }}
             className="flex items-center gap-2.5 text-[#F4F2ED] whitespace-nowrap shrink-0 group"
           >

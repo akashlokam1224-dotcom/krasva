@@ -95,12 +95,11 @@ export function InquirySection({
                 id="inquiry-heading"
                 className="mt-3 font-serif font-light text-[clamp(2.2rem,4.4vw,3.45rem)] leading-[1.06] text-[#F4F2ED]"
               >
-                Begin an architectural brief with {BRAND_NAME}.
+                Start a project with {BRAND_NAME}.
               </h2>
               <p className="mt-4 text-[15px] leading-[1.7] text-[#9A9893]">
-                Tell us what you are building — whether a luxury clinic flagship, an applied AI
-                cohort platform, or a nocturnal 3D residence gallery. We review every inquiry
-                personally.
+                Tell us what you are building — a website, AI booking agent, 3D walkthrough, or
+                launch campaign. We reply personally within 24 hours.
               </p>
             </div>
 
@@ -211,7 +210,7 @@ export function InquirySection({
                         setName(e.target.value);
                         if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                       }}
-                      placeholder="Aarav Mehta / Studio Name"
+                      placeholder="Your Name / Company"
                       aria-invalid={Boolean(errors.name)}
                       className="mt-2 w-full rounded-xl bg-[#07080A] border border-white/[0.1] px-4 py-3 text-[14px] text-[#F4F2ED] placeholder:text-[#6B6A66] focus:border-[#D8C39E]/70 focus:outline-none transition-colors"
                     />

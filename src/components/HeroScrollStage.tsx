@@ -556,11 +556,11 @@ export function HeroScrollStage({
           {/* Top quiet studio provenance row */}
           <div className="hero-reveal-meta flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4 text-[12.5px] text-[#B8B4AC]">
             <div className="flex items-center gap-2.5">
-              <span>Multidisciplinary Design &amp; Engineering Atelier</span>
+              <span>Design &amp; Engineering Studio</span>
               <span aria-hidden="true" className="text-[#D8C39E]/70">
                 ·
               </span>
-              <span className="text-[#F4F2ED]/85">{STUDIO_CONTACT.cities.join(" · ")}</span>
+              <span className="text-[#F4F2ED]/85">{STUDIO_CONTACT.cities.join(" & ")}</span>
             </div>
             <div className="hidden sm:flex items-center gap-2.5 font-mono text-[11.5px] text-[#9A9893] tabular-nums">
               <span>Web Flagships</span>
@@ -587,10 +587,9 @@ export function HeroScrollStage({
               </span>
             </h1>
 
-            <p className="hero-reveal-meta mt-6 max-w-[56ch] text-[15px] sm:text-[16px] leading-[1.68] text-[#C8C5BE]">
-              We craft luxury web flagships, domain-trained 24/7 AI concierges, and real-time
-              architectural lighting stages for ambitious clinics, technical cohorts, and spatial
-              studios.
+            <p className="hero-reveal-meta mt-5 max-w-[52ch] text-[15px] sm:text-[16px] leading-[1.6] text-[#C8C5BE]">
+              Luxury websites, 24/7 AI booking agents, and interactive 3D walkthroughs built to turn
+              attention into revenue.
             </p>
 
             {/* Magnetic Primary & Secondary CTAs */}
@@ -633,7 +632,7 @@ export function HeroScrollStage({
                 <div
                   role="group"
                   aria-label="Scene Grade lighting palette"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#0E1014]/80 backdrop-blur-md border border-white/[0.09] p-1"
+                  className="inline-flex flex-wrap max-w-full items-center gap-1 rounded-2xl sm:rounded-full bg-[#0E1014]/80 backdrop-blur-md border border-white/[0.09] p-1"
                 >
                   {GRADE_KEYS.map((key) => {
                     const active = sceneGrade === key;
@@ -643,7 +642,7 @@ export function HeroScrollStage({
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSceneGrade(key)}
-                        className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11.5px] sm:text-[12.5px] font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                           active
                             ? "bg-[#D8C39E] text-[#07080A]"
                             : "text-[#B8B4AC] hover:text-[#F4F2ED] hover:bg-white/[0.05]"
