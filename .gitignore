@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Shared AI skills (linked from D:\UPGRADES\tools\agent-skills; one has no licence, so keep out of git)
+.agents/skills
+.claude/skills
