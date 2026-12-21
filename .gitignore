@@ -16,3 +16,4 @@ coverage/
 .wrangler/
 .dev.vars
 INBOX-PASSWORD.txt
+.deploy-secrets.json

@@ -7,7 +7,7 @@ export const BRAND_NAME = "Krasva";
 export const BRAND_TAGLINE = "Websites, launch films and 3D walkthroughs. A two-person studio in India.";
 
 /** Public address of the site. Used for canonical links and share images. */
-export const SITE_URL = "https://krasva.kona-spatial-atelier-concept.workers.dev";
+export const SITE_URL = "https://krasva.krasva.workers.dev";
 
 export const STUDIO_CONTACT = {
   email: "akashlokam1224@gmail.com",

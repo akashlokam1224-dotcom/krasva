@@ -24,7 +24,7 @@ export interface CaseStudy {
   tools: string[];
 }
 
-const HOST = "kona-spatial-atelier-concept.workers.dev";
+const HOST = "krasva.workers.dev";
 const shot = (name: string, alt: string, caption: string): Shot => ({
   src: `/media/work/${name}.webp`,
   alt,
