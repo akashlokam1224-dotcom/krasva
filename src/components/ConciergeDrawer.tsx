@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Send, X } from "lucide-react";
 import { BRAND_NAME } from "../config/brand";
 import type { ConceptId } from "../data/proofs";
+import { useDrawerPresence } from "../lib/useDrawerPresence";
 import {
   createInitialMessages,
   getConciergeReply,
@@ -32,6 +33,7 @@ export function ConciergeDrawer({
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const { mounted, shown } = useDrawerPresence(open);
 
   const sendMessage = async (text: string) => {
     const trimmed = text.trim();
@@ -85,7 +87,7 @@ export function ConciergeDrawer({
     }
   }, [messages, thinking]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   const handleAction = (
     actionType: "prompt" | "open-proof" | "prefill-inquiry",
@@ -109,12 +111,16 @@ export function ConciergeDrawer({
       role="dialog"
       aria-modal="true"
       aria-labelledby="concierge-drawer-title"
-      className="fixed inset-0 z-[80] flex justify-end bg-black/72 backdrop-blur-sm"
+      className={`fixed inset-0 z-[80] flex justify-end bg-black/72 backdrop-blur-sm transition-opacity duration-200 ${
+        shown ? "opacity-100" : "pointer-events-none opacity-0"
+      }`}
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex h-full w-full max-w-[500px] flex-col bg-[#0B0D11] border-l border-white/[0.1] shadow-2xl"
+        className={`relative flex h-full w-full max-w-[500px] flex-col bg-[#0B0D11] border-l border-white/[0.1] shadow-2xl transition-[translate,opacity] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:translate-x-0 motion-reduce:duration-150 ${
+          shown ? "translate-x-0 duration-[400ms]" : "translate-x-full duration-[250ms] motion-reduce:opacity-0"
+        }`}
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-6 py-4 bg-[#0B0D11]/95">

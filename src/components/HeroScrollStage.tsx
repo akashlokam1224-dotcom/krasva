@@ -432,6 +432,10 @@ export function HeroScrollStage({
     let rafId = 0;
     const startTime = performance.now();
 
+    // Pause drawing while the hero is off screen (it used to redraw for the whole visit)
+    let heroVisible = true;
+    let loopRunning = false;
+
     const drawFrame = (now: number) => {
       const elapsed = reducedMotion ? 1.8 : (now - startTime) * 0.001;
 
@@ -463,15 +467,28 @@ export function HeroScrollStage({
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      if (!reducedMotion) {
+      if (!reducedMotion && heroVisible) {
         rafId = requestAnimationFrame(drawFrame);
+      } else {
+        loopRunning = false;
       }
     };
 
     staticRedrawRef.current = () => drawFrame(performance.now());
+    loopRunning = true;
     rafId = requestAnimationFrame(drawFrame);
 
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      if (heroVisible && !loopRunning && !reducedMotion) {
+        loopRunning = true;
+        rafId = requestAnimationFrame(drawFrame);
+      }
+    });
+    if (outerRef.current) visibilityObserver.observe(outerRef.current);
+
     return () => {
+      visibilityObserver.disconnect();
       staticRedrawRef.current = null;
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);

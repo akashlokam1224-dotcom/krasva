@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Film, MessageSquare, Monitor, Smartphone, X } from "lucide-react";
 import type { ConceptProof } from "../data/proofs";
+import { useDrawerPresence } from "../lib/useDrawerPresence";
 import { ConceptMockup } from "./ConceptMockup";
 
 interface CaseStudyDrawerProps {
@@ -11,16 +12,22 @@ interface CaseStudyDrawerProps {
 }
 
 export function CaseStudyDrawer({
-  proof,
+  proof: proofProp,
   onClose,
   onPrefillInquiry,
   onAskConcierge,
 }: CaseStudyDrawerProps) {
   const [viewport, setViewport] = useState<"reel" | "desktop" | "mobile">("reel");
 
+  // Keep the last case study on screen while the drawer slides out
+  const lastProof = useRef<ConceptProof | null>(null);
+  if (proofProp) lastProof.current = proofProp;
+  const proof = proofProp ?? lastProof.current;
+  const { mounted, shown } = useDrawerPresence(Boolean(proofProp));
+
   useEffect(() => {
-    if (!proof) return;
-    setViewport(proof.mediaUrl ? "reel" : "desktop");
+    if (!proofProp) return;
+    setViewport(proofProp.mediaUrl ? "reel" : "desktop");
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -34,21 +41,25 @@ export function CaseStudyDrawer({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [proof, onClose]);
+  }, [proofProp, onClose]);
 
-  if (!proof) return null;
+  if (!mounted || !proof) return null;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
-      className="fixed inset-0 z-[70] flex justify-end bg-black/75 backdrop-blur-sm"
+      className={`fixed inset-0 z-[70] flex justify-end bg-black/75 backdrop-blur-sm transition-opacity duration-200 ${
+        shown ? "opacity-100" : "pointer-events-none opacity-0"
+      }`}
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="atelier-scroll relative flex h-full w-full max-w-[820px] flex-col overflow-y-auto bg-[#0B0D11] border-l border-white/[0.1] shadow-2xl"
+        className={`atelier-scroll relative flex h-full w-full max-w-[820px] flex-col overflow-y-auto bg-[#0B0D11] border-l border-white/[0.1] shadow-2xl transition-[translate,opacity] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:translate-x-0 motion-reduce:duration-150 ${
+          shown ? "translate-x-0 duration-[400ms]" : "translate-x-full duration-[250ms] motion-reduce:opacity-0"
+        }`}
       >
         {/* Sticky Drawer Top Bar */}
         <div className="sticky top-0 z-20 flex items-center justify-between gap-4 bg-[#0B0D11]/92 backdrop-blur-xl border-b border-white/[0.08] px-6 sm:px-8 py-4">

@@ -21,6 +21,7 @@
     color: #F4F2ED;
     font-family: var(--font-sans);
     color-scheme: dark;
+    scrollbar-gutter: stable; /* stops the page shifting sideways when a drawer locks scrolling */
   }
 
   body {

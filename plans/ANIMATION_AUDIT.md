@@ -62,4 +62,6 @@ Date: 2026-12-15 · Commit: a110dad · Effort: standard (all interactive UI) · 
 | 7 | Card tilt re-renders cost too much | **Not confirmed.** Frame rate with tilt events 58.6 to 59.6 fps vs 59.6 to 59.9 without; within noise. Stuck tilt without a mouse-leave **confirmed** (card stays rotated and scaled 1.012). | LOW |
 | 9 | Videos play off screen | **Wrong in Chrome.** Chrome pauses them (0 frames decoded in 2 s while off screen). Reduced-motion handling still missing (not testable here). | LOW |
 
+**Applied 2026-12-15 (items 1, 3, 15 only; checkpoint commit 36efdf0 before them).** After: draws per second 60 with the hero in view, 0 when scrolled away, back to about 60 on return; drawers slide in over 400 ms and out over 250 ms with `cubic-bezier(0.32, 0.72, 0, 1)`; page shift on drawer open 0 px (was 7.5 px); no console errors. All other items were left unchanged on purpose.
+
 Not measured: items 4, 6, 8, 10, 11, 12, 13, 14 (style or feel judgements, or too small to measure). Real phone touch and a 120 Hz screen were not tested.
