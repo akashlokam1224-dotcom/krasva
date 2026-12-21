@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownRight, MessageSquare } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { HERO_POSTER_URL, HERO_VIDEO_URL } from "../config/heroMedia";
 import { STUDIO_CONTACT } from "../config/brand";
 
@@ -11,7 +11,7 @@ export type SceneGrade = "warm-obsidian" | "amber-gold" | "midnight-cobalt";
 
 interface HeroScrollStageProps {
   onExploreBuilds: () => void;
-  onLaunchConcierge: () => void;
+  onStartProject: () => void;
 }
 
 interface PaletteConfig {
@@ -202,7 +202,7 @@ function compileShader(
 
 export function HeroScrollStage({
   onExploreBuilds,
-  onLaunchConcierge,
+  onStartProject,
 }: HeroScrollStageProps) {
   const outerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -241,35 +241,6 @@ export function HeroScrollStage({
     }
 
     const ctx = gsap.context(() => {
-      // Initial kinetic headline split-reveal (compositor properties only)
-      const lines = outer.querySelectorAll(".hero-reveal-line");
-      gsap.fromTo(
-        lines,
-        { yPercent: 105, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 1.05,
-          stagger: 0.11,
-          ease: "power4.out",
-          clearProps: "transform",
-        }
-      );
-
-      gsap.fromTo(
-        ".hero-reveal-meta",
-        { y: 18, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          delay: 0.34,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "transform",
-        }
-      );
-
       // Drive shader scrollProgress (0 -> 1) and gentle scroll choreography
       ScrollTrigger.create({
         trigger: outer,
@@ -522,7 +493,7 @@ export function HeroScrollStage({
     <section
       id="top"
       ref={outerRef}
-      aria-label="Krasva Studio Hero"
+      aria-label="Introduction"
       className="relative h-[180vh] w-full bg-[#07080A]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
@@ -573,40 +544,37 @@ export function HeroScrollStage({
           {/* Top quiet studio provenance row */}
           <div className="hero-reveal-meta flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4 text-[12.5px] text-[#B8B4AC]">
             <div className="flex items-center gap-2.5">
-              <span>Design &amp; Engineering Studio</span>
+              <span>Two-person studio</span>
               <span aria-hidden="true" className="text-[#D8C39E]/70">
                 ·
               </span>
-              <span className="text-[#F4F2ED]/85">{STUDIO_CONTACT.cities.join(" & ")}</span>
+              <span className="text-[#F4F2ED]/85">{STUDIO_CONTACT.basedIn}</span>
             </div>
-            <div className="hidden sm:flex items-center gap-2.5 font-mono text-[11.5px] text-[#9A9893] tabular-nums">
-              <span>Web Flagships</span>
+            <div className="hidden sm:flex items-center gap-2.5 font-mono text-[12px] text-[#9A9893] tabular-nums">
+              <span>Websites</span>
               <span aria-hidden="true">/</span>
-              <span>AI Agents</span>
+              <span>Launch films</span>
               <span aria-hidden="true">/</span>
-              <span>Spatial 3D</span>
+              <span>3D walkthroughs</span>
             </div>
           </div>
 
           {/* Center Kinetic Editorial Headline & Magnetic CTAs */}
           <div ref={headlineRef} className="my-auto max-w-[920px] py-4 will-change-transform">
-            <h1 className="font-serif font-light text-[#F4F2ED] tracking-[-0.02em] leading-[0.98] text-[clamp(2.75rem,6.4vw,5.65rem)]">
+            <h1 className="font-serif font-light text-[#F4F2ED] tracking-[-0.02em] leading-[0.98] text-[clamp(3.1rem,7.6vw,6.6rem)]">
               <span className="block overflow-hidden pb-1">
-                <span className="hero-reveal-line block">Digital Flagships,</span>
-              </span>
-              <span className="block overflow-hidden pb-1">
+                <span className="hero-reveal-line block">Websites people</span>
+              </span>{" "}
+              <span className="block overflow-hidden pb-2">
                 <span className="hero-reveal-line block">
-                  Intelligent <em className="italic font-normal text-[#D8C39E]">Agents</em>
+                  <em className="italic font-normal text-[#D8C39E]">remember.</em>
                 </span>
-              </span>
-              <span className="block overflow-hidden pb-1">
-                <span className="hero-reveal-line block">&amp; 3D Spaces.</span>
               </span>
             </h1>
 
             <p className="hero-reveal-meta mt-5 max-w-[52ch] text-[15px] sm:text-[16px] leading-[1.6] text-[#C8C5BE]">
-              Luxury websites, 24/7 AI booking agents, and interactive 3D walkthroughs built to turn
-              attention into revenue.
+              We design and build websites, launch films and 3D walkthroughs for founders, clinics,
+              restaurants, hotels and real-estate teams.
             </p>
 
             {/* Magnetic Primary & Secondary CTAs */}
@@ -621,13 +589,13 @@ export function HeroScrollStage({
                 }}
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#D8C39E] px-6 py-3.5 text-[14px] font-medium text-[#07080A] hover:bg-[#E7D8BC] transition-[background-color,transform] duration-150 ease-out whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Explore Builds</span>
+                <span>See the work</span>
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
-                onClick={onLaunchConcierge}
+                onClick={onStartProject}
                 onMouseMove={(e) => handleMagneticMove(e, setSecondaryOffset)}
                 onMouseLeave={() => setSecondaryOffset({ x: 0, y: 0 })}
                 style={{
@@ -635,8 +603,7 @@ export function HeroScrollStage({
                 }}
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#0E1014]/75 backdrop-blur-md border border-white/[0.14] px-6 py-3.5 text-[14px] font-medium text-[#F4F2ED] hover:border-[#D8C39E]/60 hover:bg-[#14171D]/90 transition-[background-color,border-color,transform] duration-150 ease-out whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <MessageSquare className="h-4 w-4 text-[#D8C39E]" aria-hidden="true" />
-                <span>Launch Studio AI</span>
+                <span>Start a project</span>
               </button>
             </div>
           </div>
@@ -645,10 +612,10 @@ export function HeroScrollStage({
           <div ref={controlsRef} className="relative z-20 will-change-transform">
             <div className="hero-reveal-meta flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-white/[0.08] pt-4">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[12px] text-[#9A9893] whitespace-nowrap">Scene Grade</span>
+                <span className="text-[12px] text-[#9A9893] whitespace-nowrap">Light</span>
                 <div
                   role="group"
-                  aria-label="Scene Grade lighting palette"
+                  aria-label="Background light"
                   className="inline-flex flex-wrap max-w-full items-center gap-1 rounded-2xl sm:rounded-full bg-[#0E1014]/80 backdrop-blur-md border border-white/[0.09] p-1"
                 >
                   {GRADE_KEYS.map((key) => {
@@ -659,7 +626,7 @@ export function HeroScrollStage({
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSceneGrade(key)}
-                        className={`rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11.5px] sm:text-[12.5px] font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[12.5px] font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                           active
                             ? "bg-[#D8C39E] text-[#07080A]"
                             : "text-[#B8B4AC] hover:text-[#F4F2ED] hover:bg-white/[0.05]"
@@ -672,12 +639,8 @@ export function HeroScrollStage({
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-[12.5px] text-[#9A9893]">
-                <span>Move cursor to refract light</span>
-                <span aria-hidden="true" className="text-white/25">
-                  ·
-                </span>
-                <span className="text-[#D8C39E]/90">Scroll to widen glass</span>
+              <div className="hidden pointer-fine:flex items-center gap-3 text-[12.5px] text-[#9A9893]">
+                <span>Move the cursor to bend the light</span>
               </div>
             </div>
           </div>

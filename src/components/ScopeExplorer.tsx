@@ -1,53 +1,53 @@
 import { useMemo } from "react";
-import { ArrowRight, Check, MessageSquare } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 export interface DeliverableOption {
   id: string;
   label: string;
   subtitle: string;
   phaseNote: string;
-  effortWeeks: number;
+  stage: "build" | "extras";
 }
 
 export const DELIVERABLE_OPTIONS: DeliverableOption[] = [
   {
-    id: "motion-site",
-    label: "Custom Motion Site",
-    subtitle: "Editorial flagship, GSAP scroll choreography & responsive system",
-    phaseNote: "Flagship UI architecture, typography, and 60fps scroll stages",
-    effortWeeks: 2.5,
+    id: "website",
+    label: "Website",
+    subtitle: "Designed, built and launched on your domain",
+    phaseNote: "Every page designed and built",
+    stage: "build",
   },
   {
-    id: "ai-agent",
-    label: "24/7 AI Agent",
-    subtitle: "Domain-grounded concierge, lead qualification & CRM handoff",
-    phaseNote: "Brand-voice AI concierge with structured brief capture",
-    effortWeeks: 1.5,
+    id: "tool",
+    label: "Calculator or price guide",
+    subtitle: "Answers the question people usually call about",
+    phaseNote: "your calculator or price guide",
+    stage: "build",
   },
   {
-    id: "payment-checkout",
-    label: "Payment Checkout",
-    subtitle: "Razorpay / Stripe priority deposits & verified webhooks",
-    phaseNote: "Cryptographically verified INR / global payment flow",
-    effortWeeks: 1,
+    id: "enquiries",
+    label: "Enquiry form and inbox",
+    subtitle: "Messages saved to a private page only you can open",
+    phaseNote: "Your enquiry form and private inbox",
+    stage: "extras",
   },
   {
-    id: "spatial-3d",
-    label: "3D Walkthrough",
-    subtitle: "Interactive WebGL lighting stage & nocturnal spatial gallery",
-    phaseNote: "Real-time 3-state daylight lighting stage & shader refraction",
-    effortWeeks: 2.5,
+    id: "film",
+    label: "Launch film",
+    subtitle: "15 to 30 seconds, made with AI tools",
+    phaseNote: "your launch film",
+    stage: "extras",
   },
   {
-    id: "ad-creatives",
-    label: "Ad Creatives",
-    subtitle: "Launch motion reels & editorial static ad systems",
-    phaseNote: "Cohesive 16:9, 4:5, and 9:16 launch creative suite",
-    effortWeeks: 1,
+    id: "walkthrough",
+    label: "3D walkthrough",
+    subtitle: "In progress. Ask us if we are ready for yours",
+    phaseNote: "a 3D walkthrough, if we are ready for it",
+    stage: "build",
   },
 ];
 
-export type TimelinePace = "sprint" | "flagship" | "atelier";
+export type TimelinePace = "quick" | "standard" | "larger";
 
 const TIMELINE_OPTIONS: {
   id: TimelinePace;
@@ -55,24 +55,9 @@ const TIMELINE_OPTIONS: {
   window: string;
   note: string;
 }[] = [
-  {
-    id: "sprint",
-    label: "Focused Sprint",
-    window: "3 – 4 Weeks",
-    note: "Parallel tracks for rapid flagship launch",
-  },
-  {
-    id: "flagship",
-    label: "Flagship Cadence",
-    window: "6 – 8 Weeks",
-    note: "Balanced craft, testing, and AI calibration",
-  },
-  {
-    id: "atelier",
-    label: "Atelier Partnership",
-    window: "10 – 12 Weeks",
-    note: "Deep spatial staging, dashboards & campaign suite",
-  },
+  { id: "quick", label: "Quick", window: "3 – 4 weeks", note: "One page, a tight scope" },
+  { id: "standard", label: "Standard", window: "6 – 8 weeks", note: "A full site with one or two tools" },
+  { id: "larger", label: "Larger", window: "10 – 12 weeks", note: "Several pages, films or 3D" },
 ];
 
 interface ScopeExplorerProps {
@@ -81,7 +66,6 @@ interface ScopeExplorerProps {
   timeline: TimelinePace;
   onChangeTimeline: (pace: TimelinePace) => void;
   onSendToInquiry: (summary: string) => void;
-  onSendToConcierge: (prompt: string) => void;
 }
 
 export function ScopeExplorer({
@@ -90,7 +74,6 @@ export function ScopeExplorer({
   timeline,
   onChangeTimeline,
   onSendToInquiry,
-  onSendToConcierge,
 }: ScopeExplorerProps) {
   const activeItems = useMemo(
     () => DELIVERABLE_OPTIONS.filter((opt) => selectedDeliverables.includes(opt.id)),
@@ -100,99 +83,48 @@ export function ScopeExplorer({
   const selectedPace =
     TIMELINE_OPTIONS.find((t) => t.id === timeline) ?? TIMELINE_OPTIONS[1];
 
-  const recommendedTier = useMemo(() => {
-    const hasSpatial = selectedDeliverables.includes("spatial-3d");
-    const hasAI = selectedDeliverables.includes("ai-agent");
-    const hasPayment = selectedDeliverables.includes("payment-checkout");
-    if (hasSpatial || selectedDeliverables.length >= 4 || timeline === "atelier") {
-      return {
-        name: "Custom Atelier & Spatial Suite",
-        note: "Custom multi-discipline build · 50% kickoff / 50% launch",
-      };
-    }
-    if (hasAI || hasPayment || selectedDeliverables.length >= 2) {
-      return {
-        name: "Growth Web + AI System",
-        note: "Conversion flagship + AI automation · Fixed quote after brief",
-      };
-    }
-    return {
-      name: "Founding Flagship Sprint",
-      note: "Focused single-surface launch · Fixed quote after brief",
-    };
-  }, [selectedDeliverables, timeline]);
-
-  const roadmapPhases = useMemo(() => {
+  const phases = useMemo(() => {
     const chosen = activeItems.length > 0 ? activeItems : [DELIVERABLE_OPTIONS[0]];
-    const totalEffort = chosen.reduce((acc, item) => acc + item.effortWeeks, 0);
-
-    const discoveryLabel = timeline === "sprint" ? "Week 1" : "Weeks 1 – 2";
-    const buildLabel =
-      timeline === "sprint"
-        ? "Weeks 2 – 3"
-        : timeline === "flagship"
-          ? "Weeks 3 – 6"
-          : "Weeks 3 – 9";
-    const launchLabel =
-      timeline === "sprint"
-        ? "Week 4"
-        : timeline === "flagship"
-          ? "Weeks 7 – 8"
-          : "Weeks 10 – 12";
-
-    const coreBuildDetails = chosen
-      .filter((i) => i.id === "motion-site" || i.id === "spatial-3d")
-      .map((i) => i.phaseNote);
-
-    const automationDetails = chosen
-      .filter(
-        (i) => i.id === "ai-agent" || i.id === "payment-checkout" || i.id === "ad-creatives"
-      )
-      .map((i) => i.phaseNote);
-
-    return {
-      estimatedWeeks: Math.max(3, Math.ceil(totalEffort)),
-      phases: [
-        {
-          step: "Phase 01",
-          timing: discoveryLabel,
-          title: "Architecture & Visual System",
-          detail:
-            "Information hierarchy, typography calibration, shader art direction, and technical specification.",
-        },
-        {
-          step: "Phase 02",
-          timing: buildLabel,
-          title: "Primary Engineering & Craft",
-          detail:
-            coreBuildDetails.length > 0
-              ? coreBuildDetails.join(" + ")
-              : "Bespoke component system, responsive breakpoints, and performance tuning.",
-        },
-        {
-          step: "Phase 03",
-          timing: launchLabel,
-          title: "Intelligence, Commerce & Handoff",
-          detail:
-            automationDetails.length > 0
-              ? automationDetails.join(" + ")
-              : "QA across desktop/mobile viewports, accessibility audit, and modular repo handoff.",
-        },
-      ],
+    const notes = (stage: DeliverableOption["stage"]) => {
+      const text = chosen
+        .filter((i) => i.stage === stage)
+        .map((i) => i.phaseNote)
+        .join(", then ");
+      return text && text[0].toUpperCase() + text.slice(1) + ".";
     };
+    const timing = {
+      quick: ["Week 1", "Weeks 2 – 3", "Week 4"],
+      standard: ["Weeks 1 – 2", "Weeks 3 – 6", "Weeks 7 – 8"],
+      larger: ["Weeks 1 – 2", "Weeks 3 – 9", "Weeks 10 – 12"],
+    }[timeline];
+
+    return [
+      {
+        title: "Plan and design",
+        timing: timing[0],
+        detail: "We agree what the site must answer first, then show you the real look.",
+      },
+      {
+        title: "Build",
+        timing: timing[1],
+        detail: notes("build") || "We build and test each part on phones and computers.",
+      },
+      {
+        title: "Finish and launch",
+        timing: timing[2],
+        detail: `${notes("extras")} Final checks, launch and handover.`.trim(),
+      },
+    ];
   }, [activeItems, timeline]);
 
   const buildSummaryText = () => {
-    const names =
-      activeItems.length > 0
-        ? activeItems.map((i) => i.label).join(", ")
-        : "Custom Motion Site";
-    return `Tier: ${recommendedTier.name} | Deliverables: ${names} | Preferred Cadence: ${selectedPace.label} (${selectedPace.window})`;
+    const names = activeItems.length > 0 ? activeItems.map((i) => i.label).join(", ") : "Website";
+    return `${names} (${selectedPace.label.toLowerCase()}, ${selectedPace.window})`;
   };
 
   return (
     <section
-      id="estimator"
+      id="plan"
       aria-labelledby="scope-explorer-heading"
       className="relative bg-[#07080A] py-24 sm:py-32 border-t border-white/[0.07]"
     >
@@ -201,15 +133,15 @@ export function ScopeExplorer({
         <div className="max-w-[740px]">
           <div className="flex items-center gap-2.5 text-[12.5px] text-[#9A9893]">
             <span className="font-mono text-[#D8C39E]">03.</span>
-            <span>Project Scope Explorer</span>
+            <span>Plan a project</span>
             <span aria-hidden="true">·</span>
-            <span>Interactive Roadmap Builder</span>
+            <span>A guide, not a quote</span>
           </div>
           <h2
             id="scope-explorer-heading"
             className="mt-3 font-serif font-light text-[clamp(2.2rem,4.4vw,3.55rem)] leading-[1.06] text-[#F4F2ED]"
           >
-            Build your project roadmap.
+            What would yours look like?
           </h2>
         </div>
 
@@ -219,7 +151,7 @@ export function ScopeExplorer({
             {/* Deliverables Toggle Grid */}
             <div>
               <div className="flex items-center justify-between text-[13px]">
-                <span className="font-medium text-[#F4F2ED]">1. Select Deliverables</span>
+                <span className="font-medium text-[#F4F2ED]">1. Choose what you need</span>
                 <span className="font-mono text-[12px] text-[#9A9893] tabular-nums">
                   {selectedDeliverables.length} selected
                 </span>
@@ -266,11 +198,11 @@ export function ScopeExplorer({
             {/* Timeline Cadence Selector */}
             <div>
               <span className="block text-[13px] font-medium text-[#F4F2ED]">
-                2. Target Timeline Cadence
+                2. Choose a pace
               </span>
               <div
                 role="radiogroup"
-                aria-label="Target timeline cadence"
+                aria-label="Pace"
                 className="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3"
               >
                 {TIMELINE_OPTIONS.map((item) => {
@@ -288,7 +220,7 @@ export function ScopeExplorer({
                           : "bg-[#0E1014] border-white/[0.08] hover:border-white/[0.18]"
                       }`}
                     >
-                      <span className="block font-mono text-[11.5px] text-[#D8C39E] tabular-nums">
+                      <span className="block font-mono text-[12.5px] text-[#D8C39E] tabular-nums">
                         {item.window}
                       </span>
                       <span className="mt-1 block text-[14px] font-medium text-[#F4F2ED]">
@@ -308,50 +240,36 @@ export function ScopeExplorer({
           <div className="lg:col-span-5 rounded-2xl bg-[#0E1014] border border-white/[0.09] p-6 sm:p-7 space-y-6">
             <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
               <div>
-                <span className="text-[12px] text-[#9A9893]">Tailored Studio Roadmap</span>
+                <span className="text-[12px] text-[#9A9893]">Your rough plan</span>
                 <h3 className="mt-1 font-serif text-[1.75rem] font-normal leading-[1.12] text-[#F4F2ED]">
                   {selectedPace.label}
                 </h3>
               </div>
               <div className="text-right">
-                <span className="block font-mono text-[11px] text-[#9A9893]">Target Window</span>
+                <span className="block font-mono text-[12px] text-[#9A9893]">Rough time</span>
                 <span className="font-mono text-[14px] text-[#D8C39E] tabular-nums">
                   {selectedPace.window}
                 </span>
               </div>
             </div>
 
-            {/* Recommended Engagement Tier */}
-            <div className="rounded-xl bg-[#07080A] border border-[#D8C39E]/25 px-4 py-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#9A9893]">
-                  Recommended Tier
-                </span>
-                <span className="font-mono text-[10.5px] text-[#D8C39E]">Partner Quote</span>
-              </div>
-              <p className="mt-1 text-[14.5px] font-medium text-[#F4F2ED]">
-                {recommendedTier.name}
-              </p>
-              <p className="mt-0.5 text-[12px] text-[#9A9893]">{recommendedTier.note}</p>
-            </div>
-
             {/* Active Deliverable Lineup (Unboxed text separated by typographic dots) */}
             <div className="text-[13px] leading-[1.6] text-[#C8C5BE]">
-              <span className="text-[#9A9893]">Included stack: </span>
+              <span className="text-[#9A9893]">Includes: </span>
               {activeItems.length > 0
                 ? activeItems.map((i) => i.label).join(" · ")
-                : "Select at least one deliverable to customize"}
+                : "choose at least one item"}
             </div>
 
             {/* Phase Breakdown */}
             <div className="space-y-4">
-              {roadmapPhases.phases.map((phase) => (
+              {phases.map((phase, i) => (
                 <div
-                  key={phase.step}
+                  key={phase.title}
                   className="border-t border-white/[0.07] pt-4 first:border-t-0 first:pt-0"
                 >
-                  <div className="flex items-center justify-between text-[11.5px] font-mono">
-                    <span className="text-[#D8C39E]">{phase.step}</span>
+                  <div className="flex items-center justify-between text-[12.5px] font-mono">
+                    <span className="text-[#D8C39E]">Step {i + 1}</span>
                     <span className="text-[#9A9893] tabular-nums">{phase.timing}</span>
                   </div>
                   <h4 className="mt-1 text-[14px] font-medium text-[#F4F2ED]">{phase.title}</h4>
@@ -367,22 +285,12 @@ export function ScopeExplorer({
                 onClick={() => onSendToInquiry(buildSummaryText())}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#D8C39E] px-5 py-3 text-[13.5px] font-medium text-[#07080A] hover:bg-[#E7D8BC] transition-colors cursor-pointer"
               >
-                <span>Pre-fill Project Inquiry</span>
+                <span>Send this plan to us</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  onSendToConcierge(
-                    `Build a detailed roadmap for this scope: ${buildSummaryText()}`
-                  )
-                }
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#12151C] border border-white/[0.1] px-5 py-3 text-[13.5px] font-medium text-[#F4F2ED] hover:border-[#D8C39E]/55 transition-colors cursor-pointer"
-              >
-                <MessageSquare className="h-4 w-4 text-[#D8C39E]" aria-hidden="true" />
-                <span>Review Scope with Studio AI</span>
-              </button>
+              <p className="text-center text-[12.5px] text-[#9A9893]">
+                We send a price after reading your message.
+              </p>
             </div>
           </div>
         </div>

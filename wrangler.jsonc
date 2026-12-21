@@ -1,0 +1,17 @@
+{
+  "name": "krasva",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    // Only these addresses run code. Everything else is a plain file.
+    "run_worker_first": ["/api/*", "/inbox", "/inbox/*"]
+  },
+  "kv_namespaces": [{ "binding": "ENQUIRIES" }],
+  "ratelimits": [
+    { "name": "ENQUIRY_LIMIT", "namespace_id": "4101", "simple": { "limit": 3, "period": 60 } },
+    { "name": "LOGIN_LIMIT", "namespace_id": "4102", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

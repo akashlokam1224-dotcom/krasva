@@ -1,114 +1,81 @@
-export type CapabilityId = "web-apps" | "ai-agents" | "spatial-3d" | "creatives";
+export type CapabilityId = "websites" | "films" | "walkthroughs";
 
 export interface CapabilityItem {
   id: CapabilityId;
   index: string;
-  shortTitle: string;
   title: string;
   subtitle: string;
+  status?: string;
   description: string;
+  listHeading: string;
   deliverables: string[];
-  architectureStack: {
-    layer: string;
-    spec: string;
-  }[];
-  previewTitle: string;
-  previewCaption: string;
-  visualPattern: "editorial-grid" | "agent-orchestration" | "spatial-lighting" | "campaign-frames";
+  notesHeading: string;
+  notes: { label: string; text: string }[];
+  caption: string;
 }
 
 export const CAPABILITIES: CapabilityItem[] = [
   {
-    id: "web-apps",
+    id: "websites",
     index: "01",
-    shortTitle: "Websites, Apps & Dashboards",
-    title: "Websites, Apps & Dashboards",
-    subtitle: "Editorial flagships, product portals, and operational consoles",
+    title: "Websites",
+    subtitle: "Designed around your business and quick on a phone",
     description:
-      "We architect bespoke web flagships and interactive applications with tactile typography, 60fps scroll choreography, and rock-solid checkout and dashboard plumbing.",
+      "A site that says what you do in the first few seconds, loads quickly, and gives people one clear next step.",
+    listHeading: "What you get",
     deliverables: [
-      "Bespoke Motion & Editorial Flagship Sites",
-      "Client Portals, Cohort Platforms & Admin Consoles",
-      "Razorpay / Stripe Checkout & Verified Webhooks",
-      "Design Systems & Modular TypeScript Handoff",
+      "Design and build of the whole site",
+      "Useful tools such as calculators and price guides",
+      "An enquiry form with a private inbox",
+      "Share previews, search basics and launch",
     ],
-    architectureStack: [
-      { layer: "Interface", spec: "React 19, TypeScript, Tailwind CSS, GSAP ScrollTrigger" },
-      { layer: "Performance", spec: "Compositor-only transforms, GPU shaders, strict CWV budgets" },
-      { layer: "Commerce", spec: "Cryptographically verified INR & global payment pipelines" },
+    notesHeading: "How we work",
+    notes: [
+      { label: "Speed", text: "We measure page weight before and after, and show you both." },
+      { label: "Ownership", text: "Your domain, your hosting account and your code." },
     ],
-    previewTitle: "Flagship Interface Architecture",
-    previewCaption: "Editorial grid cadence paired with sub-200ms state transitions.",
-    visualPattern: "editorial-grid",
+    caption: "Real screenshots from our live concept builds.",
   },
   {
-    id: "ai-agents",
+    id: "films",
     index: "02",
-    shortTitle: "AI Agents & Automation",
-    title: "AI Agents & Automation",
-    subtitle: "24/7 domain-trained concierges and workflow routing",
+    title: "Launch films",
+    subtitle: "Short films made with AI tools, for launches and social",
     description:
-      "We embed quiet, high-trust AI concierges directly into your flagship — qualifying leads, answering nuanced domain questions, estimating project briefs, and booking consultations without generic chatbot clutter.",
+      "Fifteen to thirty seconds that show what is new and why it matters, cut for your website and for social feeds.",
+    listHeading: "What you get",
     deliverables: [
-      "24/7 Brand-Voice AI Concierge & Lead Qualifier",
-      "Structured Scope & Brief Extraction Pipelines",
-      "WhatsApp, CRM & Calendar Booking Automation",
-      "Guardrailed Knowledge Bases with Zero Hallucination Drift",
+      "A launch film of 15 to 30 seconds",
+      "Wide, square and vertical versions",
+      "Still images to post alongside it",
     ],
-    architectureStack: [
-      { layer: "Reasoning", spec: "Structured tool-calling, curated studio/domain knowledge grounding" },
-      { layer: "Routing", spec: "Automated CRM handoff, priority booking & deposit triggers" },
-      { layer: "UX Craft", spec: "Editorial slide-over drawers with contextual starter prompts" },
+    notesHeading: "How we work",
+    notes: [
+      { label: "Made with AI", text: "We use AI tools for images and motion, and we say so." },
+      { label: "Your facts", text: "Only claims you can stand behind go on screen." },
     ],
-    previewTitle: "Conversational Triage & Handoff",
-    previewCaption: "Natural inquiry qualification wired straight into your booking pipeline.",
-    visualPattern: "agent-orchestration",
+    caption: "Films made for our own concept builds. Prices and offers shown are invented.",
   },
   {
-    id: "spatial-3d",
+    id: "walkthroughs",
     index: "03",
-    shortTitle: "3D Architectural Walkthroughs",
-    title: "3D Architectural Walkthroughs",
-    subtitle: "Real-time light studies, WebGL shaders, and interactive spaces",
+    title: "3D walkthroughs",
+    subtitle: "Move through a space before it is built",
+    status: "In progress",
     description:
-      "From fluted-glass refraction shaders to interactive architectural elevation stages, we translate physical materiality, daylight shifts, and spatial volume into fluid browser experiences.",
+      "We are building our next walkthrough now and will show it here when it is ready. Until then, this light study from the KŌNA concept shows one room at three times of day.",
+    listHeading: "What we are building towards",
     deliverables: [
-      "Interactive 3D Residence & Hospitality Galleries",
-      "Multi-State Daylight & Nocturnal Lighting Stages",
-      "Custom WebGL2 / GLSL Material & Glass Shaders",
-      "Interactive Floorplan & Material Spec Inspectors",
+      "Room-by-room walkthroughs in the browser",
+      "Light studies from day to evening",
+      "Floor plans people can explore",
     ],
-    architectureStack: [
-      { layer: "Rendering", spec: "Native WebGL2 / GLSL shaders & calibrated CSS 3D depth" },
-      { layer: "Lighting", spec: "Real-time Dawn, Golden Hour, and Nocturnal scene grading" },
-      { layer: "Resilience", spec: "Reduced-motion compliance & static gradient fallbacks" },
+    notesHeading: "Where it stands",
+    notes: [
+      { label: "Status", text: "In progress. Ask us and we will tell you honestly if we are ready." },
+      { label: "Who", text: "The two of us build these together." },
     ],
-    previewTitle: "Atmospheric Lighting & Material Stage",
-    previewCaption: "Real-time specular refraction and calibrated multi-state illumination.",
-    visualPattern: "spatial-lighting",
-  },
-  {
-    id: "creatives",
-    index: "04",
-    shortTitle: "Marketing & Ad Creatives",
-    title: "Marketing & Ad Creatives",
-    subtitle: "Launch films, motion stills, and conversion-grade visual systems",
-    description:
-      "A flagship only performs when every acquisition touchpoint carries the same restraint and craft. We produce cohesive launch visuals, kinetic social cuts, and editorial ad systems tuned to your landing experience.",
-    deliverables: [
-      "Launch Art Direction & Hero Motion Reels",
-      "Editorial Performance Ad Suites (Static & Motion)",
-      "Architectural & Product Visual Storytelling",
-      "Consistent Landing-to-Creative Funnel Alignment",
-    ],
-    architectureStack: [
-      { layer: "Visual Craft", spec: "Luxury editorial grading, fluted glass & chiaroscuro lighting" },
-      { layer: "Formats", spec: "16:9 flagship reels, 4:5 editorial stills, 9:16 vertical cuts" },
-      { layer: "Conversion", spec: "Message-matched entry routes into AI Concierge & Estimator" },
-    ],
-    previewTitle: "Cohesive Campaign Art Direction",
-    previewCaption: "Unified lighting and typographic language from first impression to deposit.",
-    visualPattern: "campaign-frames",
+    caption: "An image study, not a 3D model.",
   },
 ];
 
@@ -123,34 +90,34 @@ export interface ProcessStage {
 export const PROCESS_STAGES: ProcessStage[] = [
   {
     index: "01",
-    title: "Architectural Discovery",
+    title: "Talk",
     duration: "Week 1",
     summary:
-      "We map your commercial objective, audience psychology, AI knowledge boundaries, and spatial references into a concise system blueprint.",
-    artifact: "Information Architecture & Visual Direction Dossier",
+      "You tell us who you serve and what you want them to do. We agree what the site must answer first.",
+    artifact: "A one-page plan and a price",
   },
   {
     index: "02",
-    title: "Editorial Craft & Motion",
+    title: "Design",
     duration: "Weeks 2 – 3",
     summary:
-      "We compose high-contrast typography, interactive 3D/WebGL atmosphere, and 60fps scroll choreography built directly in production code.",
-    artifact: "Interactive Staging Flagship & Lighting Calibration",
+      "You see the real look early, with your words and photos in place, and tell us what feels wrong.",
+    artifact: "A working first version to open on your phone",
   },
   {
     index: "03",
-    title: "Intelligence & Checkout Wiring",
+    title: "Build",
     duration: "Weeks 4 – 5",
     summary:
-      "We connect your 24/7 AI Concierge, lead-qualification guardrails, payment deposits, and mentor or client dashboards.",
-    artifact: "End-to-End Automated Booking & Payment Pipeline",
+      "We finish every page and the tools your visitors use, then test it all on phones and computers.",
+    artifact: "The full site on a private link",
   },
   {
     index: "04",
-    title: "Calibration & Clean Handoff",
-    duration: "Final Week",
+    title: "Launch",
+    duration: "Final week",
     summary:
-      "Every breakpoint, shader fallback, and keyboard path is audited before we deliver a clean modular codebase and launch creative kit.",
-    artifact: "Production Deployment & Modular Handoff Repository",
+      "We put it on your domain, check speed and share previews, and show you how to read your enquiries.",
+    artifact: "A live site, and the code in your hands",
   },
 ];

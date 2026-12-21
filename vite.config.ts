@@ -28,6 +28,8 @@ export default defineConfig(() => {
         },
       },
     ],
+    // Bundled into the pre-render build so Node can load them.
+    ssr: { noExternal: ['gsap', 'lenis', 'lucide-react', 'zod'] },
     resolve: {
       alias: {
         '@': path.resolve(import.meta.dirname, '.'),

@@ -3,18 +3,18 @@ import { Menu, X } from "lucide-react";
 import { BRAND_NAME } from "../config/brand";
 
 interface HeaderProps {
-  onOpenConcierge: () => void;
+  /** Provided on the home page for smooth scrolling. Other pages use normal links. */
   onNavigate?: (selector: string) => void;
 }
 
 const NAV_LINKS = [
   { label: "Work", href: "#work" },
-  { label: "Capabilities", href: "#capabilities" },
-  { label: "Estimator", href: "#estimator" },
+  { label: "Services", href: "#services" },
+  { label: "Plan a project", href: "#plan" },
   { label: "Process", href: "#process" },
 ] as const;
 
-export function Header({ onOpenConcierge, onNavigate }: HeaderProps) {
+export function Header({ onNavigate }: HeaderProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -47,17 +47,13 @@ export function Header({ onOpenConcierge, onNavigate }: HeaderProps) {
     };
   }, []);
 
-  const handleNavClick = (href: string) => {
+  const handleNavClick = (e: React.MouseEvent, href: string) => {
     setMobileMenuOpen(false);
-    if (onNavigate) {
-      onNavigate(href);
-      return;
-    }
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (!onNavigate) return; // let the browser follow the link
+    e.preventDefault();
+    onNavigate(href);
   };
+  const linkTo = (hash: string) => (onNavigate ? hash : hash === "#top" ? "/" : `/${hash}`);
 
   return (
     <>
@@ -83,11 +79,8 @@ export function Header({ onOpenConcierge, onNavigate }: HeaderProps) {
         >
           {/* Zone 1: Minimal Geometric Mark + Single-Line Brand Wordmark */}
           <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick("#top");
-            }}
+            href={linkTo("#top")}
+            onClick={(e) => handleNavClick(e, "#top")}
             className="flex items-center gap-2.5 text-[#F4F2ED] whitespace-nowrap shrink-0 group"
           >
             <svg
@@ -124,11 +117,8 @@ export function Header({ onOpenConcierge, onNavigate }: HeaderProps) {
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(item.href);
-                }}
+                href={linkTo(item.href)}
+                onClick={(e) => handleNavClick(e, item.href)}
                 className="relative py-1 whitespace-nowrap shrink-0 text-[#C8C5BE] hover:text-[#F4F2ED] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[1px] after:bg-[#D8C39E] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-200"
               >
                 {item.label}
@@ -138,13 +128,13 @@ export function Header({ onOpenConcierge, onNavigate }: HeaderProps) {
 
           {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenConcierge}
+            <a
+              href={linkTo("#contact")}
+              onClick={(e) => handleNavClick(e, "#contact")}
               className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#D8C39E] px-4 py-2 text-[13px] font-medium text-[#07080A] hover:bg-[#E5D4B5] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Test AI Concierge
-            </button>
+              Start a project
+            </a>
 
             <button
               type="button"
@@ -165,26 +155,20 @@ export function Header({ onOpenConcierge, onNavigate }: HeaderProps) {
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
+                  href={linkTo(item.href)}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   className="py-2 text-base font-medium text-[#F4F2ED] border-b border-white/[0.06] last:border-b-0"
                 >
                   {item.label}
                 </a>
               ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenConcierge();
-                }}
-                className="mt-2 w-full rounded-full bg-[#D8C39E] px-4 py-3 text-sm font-medium text-[#07080A] hover:bg-[#E5D4B5] transition-colors cursor-pointer"
+              <a
+                href={linkTo("#contact")}
+                onClick={(e) => handleNavClick(e, "#contact")}
+                className="mt-2 w-full text-center rounded-full bg-[#D8C39E] px-4 py-3 text-sm font-medium text-[#07080A] hover:bg-[#E5D4B5] transition-colors cursor-pointer"
               >
-                Test AI Concierge
-              </button>
+                Start a project
+              </a>
             </nav>
           </div>
         )}

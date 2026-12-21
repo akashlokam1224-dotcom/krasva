@@ -90,18 +90,34 @@
     radial-gradient(ellipse 75% 65% at 54% 44%, rgba(59, 70, 150, 0.62), rgba(216, 195, 158, 0.18) 58%, #07080A 92%);
 }
 
-/* Custom subtle scrollbars for drawers */
-.atelier-scroll::-webkit-scrollbar {
-  width: 6px;
+/* Opening reveal in plain CSS, so the headline shows at first paint without waiting for JavaScript */
+@keyframes hero-line {
+  from { transform: translateY(105%); opacity: 0; }
+}
+@keyframes hero-meta {
+  from { transform: translateY(18px); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-reveal-line { animation: hero-line 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  h1 > span:nth-of-type(2) .hero-reveal-line { animation-delay: 0.11s; }
+  .hero-reveal-meta { animation: hero-meta 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; }
 }
 
-.atelier-scroll::-webkit-scrollbar-track {
-  background: transparent;
+/* Work rows rise in as you scroll. Rows are visible by default: browsers without
+   scroll-driven animation simply show them, so the work can never stay hidden. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-row {
+      animation: hero-meta ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
 }
 
-.atelier-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
+/* Small headings that sit inside a panel use the text font, not the display serif */
+.services-sub {
+  font-family: var(--font-sans);
 }
 
 @media (prefers-reduced-motion: reduce) {

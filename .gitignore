@@ -10,3 +10,9 @@ coverage/
 # Shared AI skills (linked from D:\UPGRADES\tools\agent-skills; one has no licence, so keep out of git)
 .agents/skills
 .claude/skills
+
+# Build and local Cloudflare files
+.ssr/
+.wrangler/
+.dev.vars
+INBOX-PASSWORD.txt

@@ -1,11 +1,10 @@
 import { BRAND_NAME, BRAND_TAGLINE, STUDIO_CONTACT } from "../config/brand";
 
 interface FooterProps {
-  onOpenConcierge: () => void;
   onNavigate?: (selector: string) => void;
 }
 
-export function Footer({ onOpenConcierge, onNavigate }: FooterProps) {
+export function Footer({ onNavigate }: FooterProps) {
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, selector: string) => {
     if (onNavigate) {
       e.preventDefault();
@@ -45,50 +44,30 @@ export function Footer({ onOpenConcierge, onNavigate }: FooterProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-[13px] text-[#C8C5BE]">
-            <a
-              href="#work"
-              onClick={(e) => handleLink(e, "#work")}
-              className="hover:text-[#D8C39E] transition-colors"
-            >
-              Work
-            </a>
-            <a
-              href="#capabilities"
-              onClick={(e) => handleLink(e, "#capabilities")}
-              className="hover:text-[#D8C39E] transition-colors"
-            >
-              Capabilities
-            </a>
-            <a
-              href="#estimator"
-              onClick={(e) => handleLink(e, "#estimator")}
-              className="hover:text-[#D8C39E] transition-colors"
-            >
-              Estimator
-            </a>
-            <a
-              href="#process"
-              onClick={(e) => handleLink(e, "#process")}
-              className="hover:text-[#D8C39E] transition-colors"
-            >
-              Process
-            </a>
-            <button
-              type="button"
-              onClick={onOpenConcierge}
-              className="text-[#D8C39E] hover:text-[#F4F2ED] transition-colors cursor-pointer"
-            >
-              AI Concierge
-            </button>
+            {[
+              ["Work", "#work"],
+              ["Services", "#services"],
+              ["Plan a project", "#plan"],
+              ["Process", "#process"],
+              ["Contact", "#contact"],
+            ].map(([label, hash]) => (
+              <a
+                key={hash}
+                href={onNavigate ? hash : `/${hash}`}
+                onClick={(e) => handleLink(e, hash)}
+                className="hover:text-[#D8C39E] transition-colors"
+              >
+                {label}
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12px] text-[#7C7B76]">
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12px] text-[#9A9893]">
           <span>
-            © {new Date().getFullYear()} {BRAND_NAME} Atelier ·{" "}
-            {STUDIO_CONTACT.cities.join(" · ")}
+            © 2026 {BRAND_NAME} · {STUDIO_CONTACT.basedIn}
           </span>
-          <span>Web Flagships · AI Agents · Spatial 3D</span>
+          <span>The businesses in our concept builds are invented.</span>
         </div>
       </div>
     </footer>
