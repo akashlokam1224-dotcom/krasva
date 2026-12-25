@@ -26,6 +26,7 @@ function Figure({ shot, eager = false }: { shot: Shot; eager?: boolean }) {
 export function WorkPage({ study }: { study: CaseStudy }) {
   const at = CASE_STUDIES.indexOf(study);
   const next = CASE_STUDIES[(at + 1) % CASE_STUDIES.length];
+  const compared = study.numbers.some((n) => n.before);
 
   return (
     <div className="min-h-screen bg-[#07080A] text-[#F4F2ED]">
@@ -123,17 +124,19 @@ export function WorkPage({ study }: { study: CaseStudy }) {
             <p className={`${BODY} mt-4`}>{study.decision.body}</p>
 
             <table className="mt-8 w-full text-left text-[15px]">
-              <caption className="sr-only">Measured before and after</caption>
+              <caption className="sr-only">{compared ? "Measured before and after" : "Measured"}</caption>
               <thead>
                 <tr className="text-[13px] text-[#9A9893]">
                   <th scope="col" className="pb-2 font-normal">
                     Measured
                   </th>
+                  {compared && (
                   <th scope="col" className="pb-2 pl-4 font-normal">
                     Before
                   </th>
+                  )}
                   <th scope="col" className="pb-2 pl-4 font-normal">
-                    After
+                    {compared ? "After" : "Now"}
                   </th>
                 </tr>
               </thead>
@@ -143,7 +146,7 @@ export function WorkPage({ study }: { study: CaseStudy }) {
                     <th scope="row" className="py-3 font-normal text-[#C8C5BE]">
                       {n.label}
                     </th>
-                    <td className="py-3 pl-4 tabular-nums whitespace-nowrap text-[#9A9893]">{n.before}</td>
+                    {compared && <td className="py-3 pl-4 tabular-nums whitespace-nowrap text-[#9A9893]">{n.before}</td>}
                     <td className="py-3 pl-4 tabular-nums whitespace-nowrap text-[#D8C39E]">{n.after}</td>
                   </tr>
                 ))}

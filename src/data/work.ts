@@ -19,7 +19,8 @@ export interface CaseStudy {
   brief: string;
   built: { heading: string; detail: string }[];
   decision: { heading: string; body: string };
-  numbers: { label: string; before: string; after: string }[];
+  /** Leave `before` out when there is no earlier measurement to compare with. */
+  numbers: { label: string; before?: string; after: string }[];
   next: string;
   tools: string[];
 }
@@ -34,8 +35,65 @@ const shot = (name: string, alt: string, caption: string): Shot => ({
 /** Every business here is invented. The websites are live and work. */
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    slug: "kota",
+    slug: "nerolune",
     index: "01",
+    title: "Nerolune",
+    kind: "Perfume house",
+    city: "Online",
+    liveUrl: `https://nerolune.${HOST}`,
+    summary:
+      "A perfume site that opens after dusk. Pour your own scent, watch a candle burn down, and walk into a dark room where your bottle is waiting.",
+    cover: shot(
+      "nerolune-1",
+      "Nerolune page with a round perfume bottle rising out of a flowering stone",
+      "The bottle rising out of the flowering stone."
+    ),
+    shots: [
+      shot(
+        "nerolune-2",
+        "A round bottle filled with amber liquid beside three paper scent strips",
+        "Pour your own. Pull a strip and the bottle fills."
+      ),
+      shot(
+        "nerolune-3",
+        "A lit candle on a table with scent strips, a written note and the bottle",
+        "The hour. The candle burns down as you scroll."
+      ),
+    ],
+    phone: shot("nerolune-m", "Pouring a blend on the Nerolune site on a phone", "Pouring a blend on a phone."),
+    brief:
+      "Make a perfume house that works only with night flowers feel like a place you want to visit, then turn that feeling into a booked consultation.",
+    built: [
+      {
+        heading: "Pour your own blend",
+        detail:
+          "Pull three paper strips and a 3D bottle fills and changes colour. Turn it with your pointer or the arrow keys.",
+      },
+      {
+        heading: "An hour by candlelight",
+        detail:
+          "As you scroll, a candle burns past each step of a consultation, then goes out. A note on the table is written from your blend.",
+      },
+      {
+        heading: "A room you walk into",
+        detail: "A picture turned into a space with depth. Scrolling walks you in, and your pointer is the lamp.",
+      },
+      {
+        heading: "A card for your evening",
+        detail: "Choose a date, hour and flower, add your name, and seal it in wax. Nothing you type is sent.",
+      },
+    ],
+    decision: {
+      heading: "Softer before slower",
+      body: "3D glass and candlelight can stutter on an ordinary laptop. When a computer struggles, the site draws the 3D a little less sharply so it keeps moving. If the graphics chip drops the scene, it rebuilds itself.",
+    },
+    numbers: [{ label: "Downloaded on first load", after: "3.1 MB" }],
+    next: "For a real perfume house, we would connect the booking form to their calendar and use their own scents and photographs.",
+    tools: ["Three.js", "Lenis", "Cloudflare"],
+  },
+  {
+    slug: "kota",
+    index: "02",
     title: "KOTA Developments",
     kind: "Real-estate developer",
     city: "Hyderabad",
@@ -78,7 +136,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "kona",
-    index: "02",
+    index: "03",
     title: "KŌNA Spatial Atelier",
     kind: "Interior architecture studio",
     city: "Mumbai & Bengaluru",
@@ -126,7 +184,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "veda",
-    index: "03",
+    index: "04",
     title: "Veda Atelier",
     kind: "Cosmetic dental clinic",
     city: "Hyderabad",
@@ -175,7 +233,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "halcyon",
-    index: "04",
+    index: "05",
     title: "Halcyon Field",
     kind: "Clothing label",
     city: "Online",
@@ -225,7 +283,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "sutra",
-    index: "05",
+    index: "06",
     title: "Sutra Systems",
     kind: "Online course",
     city: "Bengaluru",

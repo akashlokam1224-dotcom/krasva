@@ -29,7 +29,7 @@ export function renderPages(): PageOutput[] {
       path: "/",
       title: `${BRAND_NAME}: websites, launch films and 3D walkthroughs`,
       description:
-        "A two-person studio in India. We design and build websites and launch films for founders, clinics, restaurants, hotels and real-estate teams. See five live concept builds.",
+        "A two-person studio in India. We design and build websites and launch films for founders, clinics, restaurants, hotels and real-estate teams. See six live concept builds.",
       image: "/og/home.jpg",
       index: true,
       jsonLd: { "@context": "https://schema.org", "@type": "WebSite", name: BRAND_NAME, url: `${SITE_URL}/` },

@@ -69,7 +69,7 @@ function WorkRow({ study, index }: WorkRowProps) {
         <p className="text-[15px] leading-[1.68] text-[#B8B4AC] text-pretty">{study.summary}</p>
 
         <p className="border-t border-white/[0.07] pt-4 text-[13.5px] text-[#D4D1CA]">
-          {study.numbers[0].label}: {study.numbers[0].before} down to{" "}
+          {study.numbers[0].label}: {study.numbers[0].before && `${study.numbers[0].before} down to `}
           <span className="text-[#D8C39E]">{study.numbers[0].after}</span>
         </p>
 
@@ -112,13 +112,13 @@ export function SelectedWork() {
               <span className="font-mono text-[#D8C39E]">01.</span>
               <span>Work</span>
               <span aria-hidden="true">·</span>
-              <span>Five concept builds</span>
+              <span>Six concept builds</span>
             </div>
             <h2
               id="work-heading"
               className="mt-3 font-serif font-light text-[clamp(2.2rem,4.4vw,3.55rem)] leading-[1.06] text-[#F4F2ED]"
             >
-              Five sites you can open and use.
+              Six sites you can open and use.
             </h2>
           </div>
           <p className="lg:col-span-5 text-[15px] leading-[1.68] text-[#B8B4AC] text-pretty">
